@@ -61,7 +61,7 @@ class IrHttp(models.AbstractModel):
             if routing.get("type") == "jsonrpc":
                 raise Forbidden()
             abort(cls._redirect_to_login())
-        super()._pre_dispatch(rule, args)
+        return super()._pre_dispatch(rule, args)
 
     @classmethod
     def _serve_fallback(cls):

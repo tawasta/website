@@ -26,7 +26,6 @@ class Website(models.Model):
     _inherit = "website"
 
     require_login = fields.Boolean(
-        string="Require Login",
         help="Visitors who are not signed in are redirected to the login page "
         "on every page of this website.",
     )

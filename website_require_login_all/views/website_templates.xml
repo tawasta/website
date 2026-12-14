@@ -3,7 +3,7 @@
   <!-- A site behind login has nothing for search engines to index -->
   <template id="robots" inherit_id="website.robots">
     <xpath expr="//t[@t-foreach='allowed_routes']" position="after">
-<t t-if="website.require_login" t-translation="off">
+      <t t-if="website.require_login" t-translation="off">
 Disallow: /
 </t>
     </xpath>
