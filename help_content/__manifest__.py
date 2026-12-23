@@ -21,7 +21,7 @@
 {
     "name": "Help Content",
     "summary": "Write help texts that users open from a button in a view",
-    "version": "17.0.1.0.0",
+    "version": "17.0.1.0.1",
     "category": "Productivity",
     "website": "https://github.com/tawasta/website",
     "author": "Futural",

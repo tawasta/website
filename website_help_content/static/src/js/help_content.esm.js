@@ -159,7 +159,7 @@ publicWidget.registry.HelpContent = publicWidget.Widget.extend({
         return undefined;
     },
 
-    /** Returns the text of the element without the buttons placed in it. */
+    // The text of the element without the buttons placed in it.
     _getText(element) {
         if (!element.querySelector(".o_help_button")) {
             return normalize(element.textContent);

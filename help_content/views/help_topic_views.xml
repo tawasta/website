@@ -16,7 +16,10 @@
                     <div class="oe_title">
                         <label for="name" />
                         <h1>
-                            <field name="name" placeholder="e.g. How to place an order" />
+                            <field
+                                name="name"
+                                placeholder="e.g. How to place an order"
+                            />
                         </h1>
                     </div>
                     <group>
@@ -57,7 +60,7 @@
         <field name="name">help.topic.tree</field>
         <field name="model">help.topic</field>
         <field name="arch" type="xml">
-            <tree string="Help topics">
+            <tree>
                 <field name="sequence" widget="handle" />
                 <field name="name" />
                 <field name="target" />

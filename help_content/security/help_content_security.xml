@@ -7,7 +7,10 @@
     </record>
 
     <record id="base.group_system" model="res.groups">
-        <field name="implied_ids" eval="[(4, ref('help_content.group_help_manager'))]" />
+        <field
+            name="implied_ids"
+            eval="[(4, ref('help_content.group_help_manager'))]"
+        />
     </record>
 
     <record id="help_topic_rule_company" model="ir.rule">

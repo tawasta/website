@@ -138,7 +138,6 @@ msgstr "Ohje"
 #: model:ir.actions.act_window,name:help_content.help_topic_action
 #: model:ir.ui.menu,name:help_content.help_topic_menu
 #: model_terms:ir.ui.view,arch_db:help_content.help_topic_view_search
-#: model_terms:ir.ui.view,arch_db:help_content.help_topic_view_tree
 #, python-format
 msgid "Help topics"
 msgstr "Ohjeet"

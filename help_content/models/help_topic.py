@@ -28,9 +28,7 @@ class HelpTopic(models.Model):
         help="The help is shown in the views of these records, for example Contact.",
     )
     # Users cannot read ir.model, but the web client needs the model of a topic.
-    res_model = fields.Char(
-        string="Model Name", related="model_id.model", store=True
-    )
+    res_model = fields.Char(string="Model Name", related="model_id.model", store=True)
     view_type = fields.Selection(
         selection=[
             ("list", "List"),
