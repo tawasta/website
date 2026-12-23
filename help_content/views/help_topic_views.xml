@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="help_topic_view_form" model="ir.ui.view">
+        <field name="name">help.topic.form</field>
+        <field name="model">help.topic</field>
+        <field name="arch" type="xml">
+            <form string="Help topic">
+                <sheet>
+                    <widget
+                        name="web_ribbon"
+                        title="Archived"
+                        bg_color="text-bg-danger"
+                        invisible="active"
+                    />
+                    <field name="active" invisible="1" />
+                    <div class="oe_title">
+                        <label for="name" />
+                        <h1>
+                            <field name="name" placeholder="e.g. How to place an order" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="location" string="Where the help is shown">
+                            <field name="target" widget="radio" />
+                            <field
+                                name="model_id"
+                                options="{'no_create': true, 'no_open': true}"
+                                placeholder="e.g. Contact"
+                                invisible="target != 'backend'"
+                                required="target == 'backend'"
+                            />
+                            <field
+                                name="view_type"
+                                placeholder="Every view"
+                                invisible="target != 'backend'"
+                            />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                                options="{'no_create': true}"
+                                placeholder="All companies"
+                                invisible="target != 'backend'"
+                            />
+                        </group>
+                    </group>
+                    <separator string="Help Text" />
+                    <field
+                        name="content"
+                        placeholder="Tell briefly what the user does and in which order."
+                    />
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="help_topic_view_tree" model="ir.ui.view">
+        <field name="name">help.topic.tree</field>
+        <field name="model">help.topic</field>
+        <field name="arch" type="xml">
+            <tree string="Help topics">
+                <field name="sequence" widget="handle" />
+                <field name="name" />
+                <field name="target" />
+                <field name="model_id" optional="show" />
+                <field name="view_type" optional="show" />
+                <field
+                    name="company_id"
+                    groups="base.group_multi_company"
+                    optional="hide"
+                />
+            </tree>
+        </field>
+    </record>
+
+    <record id="help_topic_view_search" model="ir.ui.view">
+        <field name="name">help.topic.search</field>
+        <field name="model">help.topic</field>
+        <field name="arch" type="xml">
+            <search string="Help topics">
+                <field name="name" />
+                <field name="content" />
+                <field name="model_id" />
+                <filter
+                    name="filter_archived"
+                    string="Archived"
+                    domain="[('active', '=', False)]"
+                />
+                <group>
+                    <filter
+                        name="group_target"
+                        string="Display Location"
+                        context="{'group_by': 'target'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="help_topic_action" model="ir.actions.act_window">
+        <field name="name">Help topics</field>
+        <field name="res_model">help.topic</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create the first help topic</p>
+            <p>
+                Write the help text and choose where it is shown. Users open the
+                text from the Show help button when they need it.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="help_topic_menu"
+        name="Help topics"
+        action="help_topic_action"
+        web_icon="help_content,static/description/icon.png"
+        groups="group_help_manager"
+        sequence="400"
+    />
+</odoo>

@@ -1,0 +1,114 @@
+// The script moves a button between two places that need a different shape, so the
+// shape is here and not in utility classes, which could not be overridden.
+
+// Next to a text of the page: on a white card as well as on a cover image. No
+// Bootstrap variant is readable on both, so the button has a background of its own
+// and takes only its accent from the theme.
+.o_help_button {
+    @include button-variant(
+        $background: $white,
+        $border: $gray-300,
+        $color: $gray-900,
+        $hover-background: $white,
+        $hover-border: $primary,
+        $hover-color: $gray-900,
+        $active-background: $gray-100,
+        $active-border: $primary,
+        $active-color: $gray-900
+    );
+    margin-inline-start: map-get($spacers, 2);
+    padding: map-get($spacers, 1) map-get($spacers, 3);
+    border-radius: $border-radius-pill;
+    // The same size next to a large title and next to a small text.
+    font-size: $font-size-sm;
+
+    // One of the two rings is visible on every background.
+    &:focus-visible {
+        box-shadow: 0 0 0 2px $white, 0 0 0 4px $gray-900;
+    }
+
+    .fa {
+        color: $primary;
+    }
+
+    span {
+        margin-inline-start: map-get($spacers, 1);
+    }
+}
+
+// Room for the tab at the end of the page, where the visitor cannot scroll the text
+// of the footer away from under it.
+@include media-breakpoint-down(xl) {
+    #wrapwrap:has(.o_help_edge:not(.d-none) .o_help_button) .o_footer_copyright {
+        padding-bottom: 4rem;
+    }
+}
+
+// On the left edge of the window: a tab that leaves the content of the page alone.
+.o_help_edge {
+    // Beside the content there is no room on a narrow screen: the tab is at the
+    // bottom, where it does not cover the title of the page.
+    bottom: map-get($spacers, 4);
+    left: 0;
+    // Several tabs shorten their names instead of running off the screen.
+    max-height: 80vh;
+    // Under the menus, the header and the dialogs of the page.
+    z-index: $zindex-dropdown - 1;
+
+    @include media-breakpoint-up(xl) {
+        top: 50%;
+        bottom: auto;
+        transform: translateY(-50%);
+    }
+
+    @if o-website-value("header-template") == "sidebar" {
+        @include media-breakpoint-up(lg) {
+            left: o-website-value("sidebar-width");
+        }
+    }
+
+    .o_help_button {
+        // The website accepts a lower contrast, which is not enough for a small text.
+        $-color: color-contrast($primary, $min-contrast-ratio: 4.5);
+
+        // The light line keeps the tab visible on a section of the same color.
+        @include button-variant(
+            $background: $primary,
+            $border: $white,
+            $color: $-color,
+            $hover-border: $white,
+            $hover-color: $-color,
+            $active-border: $white,
+            $active-color: $-color
+        );
+        max-height: 40vh;
+        margin: 0;
+        padding: map-get($spacers, 3) map-get($spacers, 2);
+        border-left: 0;
+        border-radius: 0 $border-radius-lg $border-radius-lg 0;
+        writing-mode: vertical-rl;
+
+        &:focus-visible {
+            box-shadow: 0 0 0 2px $white, 0 0 0 4px $gray-900;
+        }
+
+        .fa {
+            color: inherit;
+        }
+
+        // On a narrow screen the text would cover the content: the icon is enough.
+        // The names that tell several buttons apart stay visible.
+        @include media-breakpoint-down(xl) {
+            min-width: 2.75rem;
+            min-height: 2.75rem;
+
+            .fa {
+                font-size: $h5-font-size;
+            }
+
+            span:not(.o_help_button_name) {
+                @include visually-hidden();
+            }
+        }
+    }
+}

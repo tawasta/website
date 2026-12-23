@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="help_topic_rule_website" model="ir.rule">
+        <field name="name">Help topic: websites of own companies</field>
+        <field name="model_id" ref="help_content.model_help_topic" />
+        <field
+            name="domain_force"
+        >['|', ('website_id', '=', False), ('website_id.company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="group_help_manager" model="res.groups">
+        <field name="name">Manage help topics</field>
+        <field name="category_id" ref="base.module_category_productivity" />
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]" />
+    </record>
+
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('help_content.group_help_manager'))]" />
+    </record>
+
+    <record id="help_topic_rule_company" model="ir.rule">
+        <field name="name">Help topic: own companies</field>
+        <field name="model_id" ref="model_help_topic" />
+        <field
+            name="domain_force"
+        >['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
