@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_help_topic_user,help.topic user,model_help_topic,base.group_user,1,0,0,0
+access_help_topic_manager,help.topic manager,model_help_topic,group_help_manager,1,1,1,1
+access_ir_model_help_manager,ir.model help manager,base.model_ir_model,group_help_manager,1,0,0,0

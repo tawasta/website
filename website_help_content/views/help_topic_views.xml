@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="help_topic_view_form" model="ir.ui.view">
+        <field name="name">help.topic.form.website</field>
+        <field name="model">help.topic</field>
+        <field name="inherit_id" ref="help_content.help_topic_view_form" />
+        <field name="arch" type="xml">
+            <field name="target" position="after">
+                <label for="url_pattern" invisible="target != 'website'" />
+                <div invisible="target != 'website'">
+                    <field
+                        name="url_pattern"
+                        placeholder="e.g. /shop/*"
+                        required="target == 'website'"
+                    />
+                    <div class="text-muted small mb-2">
+                        Paste the address of the page. /shop is only that page, /shop/*
+                        is every page under it, and /shop* is both.
+                    </div>
+                </div>
+                <label for="anchor_text" invisible="target != 'website'" />
+                <div invisible="target != 'website'">
+                    <field name="anchor_text" placeholder="Left edge of the page" />
+                    <div class="text-muted small mb-2">
+                        Copy a whole heading or another short text from the page. The
+                        button is shown next to it, or on the left edge of the page
+                        when the field is empty.
+                    </div>
+                </div>
+                <field
+                    name="website_id"
+                    groups="website.group_multi_website"
+                    domain="[('company_id', 'in', allowed_company_ids)]"
+                    options="{'no_create': true}"
+                    placeholder="Every website"
+                    invisible="target != 'website'"
+                />
+            </field>
+        </field>
+    </record>
+
+    <record id="help_topic_view_tree" model="ir.ui.view">
+        <field name="name">help.topic.tree.website</field>
+        <field name="model">help.topic</field>
+        <field name="inherit_id" ref="help_content.help_topic_view_tree" />
+        <field name="arch" type="xml">
+            <field name="view_type" position="after">
+                <field name="url_pattern" optional="show" />
+                <field name="anchor_text" optional="hide" />
+                <field
+                    name="website_id"
+                    groups="website.group_multi_website"
+                    optional="hide"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>

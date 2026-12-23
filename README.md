@@ -13,6 +13,7 @@ Available addons
 addon | version | maintainers | summary
 --- | --- | --- | ---
 [auth_signup_url_referer_fix](auth_signup_url_referer_fix/) | 17.0.1.0.0 |  | Fix signup URL domain mismatch using HTTP Referer
+[help_content](help_content/) | 17.0.1.0.1 |  | Write help texts that users open from a button in a view
 [partner_data_prompt_lock_modal](partner_data_prompt_lock_modal/) | 17.0.1.0.0 |  | Partner Data Prompt – Force Completion
 [partner_data_promt](partner_data_promt/) | 17.0.1.0.0 |  | Prompts portal users to complete their email via modal if missing
 [portal_details_domicile](portal_details_domicile/) | 17.0.1.0.0 |  | Portal details - Edit domicile information
@@ -50,6 +51,7 @@ addon | version | maintainers | summary
 [website_finnish_language_to_country](website_finnish_language_to_country/) | 17.0.1.0.0 |  | Country is Finland if Website Language is Finnish
 [website_forum_settings](website_forum_settings/) | 17.0.1.1.0 |  | Additional configuration options for website forums
 [website_header_announcement_stripe](website_header_announcement_stripe/) | 17.0.1.0.1 |  | Announcement Stripe to Website header
+[website_help_content](website_help_content/) | 17.0.1.0.1 |  | Help texts that visitors open from a button on a page
 [website_hide_info](website_hide_info/) | 17.0.1.0.0 |  | Hides Odoo System Information on at /website/info
 [website_hide_login](website_hide_login/) | 17.0.1.1.0 |  | Hide Odoo native login, but show oAuth-logins
 [website_hide_login_database_link](website_hide_login_database_link/) | 17.0.1.0.0 |  | Hides Database link on the login screen
