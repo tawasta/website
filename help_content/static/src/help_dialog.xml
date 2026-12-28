@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="help_content.HelpDialog">
+        <Dialog title="title" size="'md'">
+            <section
+                t-foreach="topics"
+                t-as="topic"
+                t-key="topic.id"
+                t-att-class="{'mt-4': !topic_first}"
+            >
+                <h5 t-if="topics.length > 1" t-esc="topic.name" />
+                <div t-out="topic.content" />
+            </section>
+            <t t-set-slot="footer">
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    t-on-click="props.close"
+                >Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

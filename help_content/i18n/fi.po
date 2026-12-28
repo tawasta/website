@@ -1,0 +1,246 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* help_content
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 00:00+0000\n"
+"PO-Revision-Date: 2026-12-23 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: help_content
+#: model_terms:ir.actions.act_window,help:help_content.help_topic_action
+msgid ""
+"Write the help text and choose where it is shown. Users open the\n"
+"                text from the Show help button when they need it."
+msgstr ""
+"Kirjoita ohjeteksti ja valitse, missä se näytetään. Käyttäjä avaa ohjeen "
+"Näytä ohje -painikkeesta silloin, kun tarvitsee sitä."
+
+#. module: help_content
+#: model:ir.model.fields,field_description:help_content.field_help_topic__active
+msgid "Active"
+msgstr "Aktiivinen"
+
+#. module: help_content
+#: model:ir.model.fields.selection,name:help_content.selection__help_topic__view_type__activity
+msgid "Activity"
+msgstr "Toimenpide"
+
+#. module: help_content
+#: model_terms:ir.ui.view,arch_db:help_content.help_topic_view_form
+msgid "All companies"
+msgstr "Kaikki yritykset"
+
+#. module: help_content
+#: model_terms:ir.ui.view,arch_db:help_content.help_topic_view_form
+#: model_terms:ir.ui.view,arch_db:help_content.help_topic_view_search
+msgid "Archived"
+msgstr "Arkistoitu"
+
+#. module: help_content
+#: model:ir.model.fields.selection,name:help_content.selection__help_topic__target__backend
+msgid "Backend"
+msgstr "Hallintapuoli"
+
+#. module: help_content
+#: model:ir.model.fields.selection,name:help_content.selection__help_topic__view_type__calendar
+msgid "Calendar"
+msgstr "Kalenteri"
+
+#. module: help_content
+#. odoo-python
+#: code:addons/help_content/models/help_topic.py:0
+#, python-format
+msgid "Choose what the help applies to."
+msgstr "Valitse, mitä ohje koskee."
+
+#. module: help_content
+#. odoo-javascript
+#: code:addons/help_content/static/src/help_dialog.xml:0
+#, python-format
+msgid "Close"
+msgstr "Sulje"
+
+#. module: help_content
+#: model:ir.model.fields,field_description:help_content.field_help_topic__company_id
+msgid "Company"
+msgstr "Yritys"
+
+#. module: help_content
+#: model_terms:ir.actions.act_window,help:help_content.help_topic_action
+msgid "Create the first help topic"
+msgstr "Luo ensimmäinen ohje"
+
+#. module: help_content
+#: model:ir.model.fields,field_description:help_content.field_help_topic__create_uid
+msgid "Created by"
+msgstr "Luonut"
+
+#. module: help_content
+#: model:ir.model.fields,field_description:help_content.field_help_topic__create_date
+msgid "Created on"
+msgstr "Luotu"
+
+#. module: help_content
+#: model:ir.model.fields,field_description:help_content.field_help_topic__display_name
+msgid "Display Name"
+msgstr "Näyttönimi"
+
+#. module: help_content
+#: model_terms:ir.ui.view,arch_db:help_content.help_topic_view_form
+msgid "Every view"
+msgstr "Kaikki näkymät"
+
+#. module: help_content
+#: model:ir.model.fields.selection,name:help_content.selection__help_topic__view_type__form
+msgid "Form"
+msgstr "Lomake"
+
+#. module: help_content
+#: model:ir.model.fields.selection,name:help_content.selection__help_topic__view_type__graph
+msgid "Graph"
+msgstr "Kaavio"
+
+#. module: help_content
+#. odoo-javascript
+#: code:addons/help_content/static/src/control_panel.xml:0
+#, python-format
+msgid "Show help"
+msgstr "Näytä ohje"
+
+#. module: help_content
+#: model:ir.model,name:help_content.model_help_topic
+msgid "Help Topic"
+msgstr "Ohje"
+
+#. module: help_content
+#: model:ir.model.fields,field_description:help_content.field_help_topic__content
+#: model_terms:ir.ui.view,arch_db:help_content.help_topic_view_form
+msgid "Help Text"
+msgstr "Ohjeteksti"
+
+#. module: help_content
+#: model_terms:ir.ui.view,arch_db:help_content.help_topic_view_form
+msgid "Help topic"
+msgstr "Ohje"
+
+#. module: help_content
+#. odoo-javascript
+#: code:addons/help_content/static/src/help_dialog.esm.js:0
+#: model:ir.actions.act_window,name:help_content.help_topic_action
+#: model:ir.ui.menu,name:help_content.help_topic_menu
+#: model_terms:ir.ui.view,arch_db:help_content.help_topic_view_search
+#, python-format
+msgid "Help topics"
+msgstr "Ohjeet"
+
+#. module: help_content
+#: model:ir.model.fields,field_description:help_content.field_help_topic__id
+msgid "ID"
+msgstr "ID"
+
+#. module: help_content
+#: model:ir.model.fields.selection,name:help_content.selection__help_topic__view_type__kanban
+msgid "Kanban"
+msgstr "Kanban"
+
+#. module: help_content
+#: model:ir.model.fields,field_description:help_content.field_help_topic__write_uid
+msgid "Last Updated by"
+msgstr "Viimeksi päivittänyt"
+
+#. module: help_content
+#: model:ir.model.fields,field_description:help_content.field_help_topic__write_date
+msgid "Last Updated on"
+msgstr "Viimeksi päivitetty"
+
+#. module: help_content
+#: model:ir.model.fields,help:help_content.field_help_topic__view_type
+msgid "Leave empty to show the help in every view of the records."
+msgstr "Jätä tyhjäksi, jos ohje näytetään tietojen kaikissa näkymissä."
+
+#. module: help_content
+#: model:ir.model.fields.selection,name:help_content.selection__help_topic__view_type__list
+msgid "List"
+msgstr "Lista"
+
+#. module: help_content
+#: model:res.groups,name:help_content.group_help_manager
+msgid "Manage help topics"
+msgstr "Ohjeiden hallinta"
+
+#. module: help_content
+#: model:ir.model.fields,field_description:help_content.field_help_topic__res_model
+msgid "Model Name"
+msgstr "Mallin nimi"
+
+#. module: help_content
+#: model:ir.model.fields.selection,name:help_content.selection__help_topic__view_type__pivot
+msgid "Pivot"
+msgstr "Taulukko"
+
+#. module: help_content
+#: model:ir.model.fields,field_description:help_content.field_help_topic__model_id
+msgid "Applies To"
+msgstr "Koskee"
+
+#. module: help_content
+#: model:ir.model.fields,field_description:help_content.field_help_topic__sequence
+msgid "Sequence"
+msgstr "Järjestys"
+
+#. module: help_content
+#: model:ir.model.fields,field_description:help_content.field_help_topic__target
+#: model_terms:ir.ui.view,arch_db:help_content.help_topic_view_search
+msgid "Display Location"
+msgstr "Näyttöpaikka"
+
+#. module: help_content
+#: model_terms:ir.ui.view,arch_db:help_content.help_topic_view_form
+msgid "Tell briefly what the user does and in which order."
+msgstr "Kerro lyhyesti, mitä käyttäjä tekee ja missä järjestyksessä."
+
+#. module: help_content
+#: model:ir.model.fields,help:help_content.field_help_topic__model_id
+msgid "The help is shown in the views of these records, for example Contact."
+msgstr "Ohje näytetään näiden tietojen näkymissä, esimerkiksi Kontakti."
+
+#. module: help_content
+#: model:ir.model.fields,field_description:help_content.field_help_topic__name
+msgid "Title"
+msgstr "Otsikko"
+
+#. module: help_content
+#: model:ir.model.fields,field_description:help_content.field_help_topic__view_type
+msgid "View Type"
+msgstr "Näkymän tyyppi"
+
+#. module: help_content
+#: model_terms:ir.ui.view,arch_db:help_content.help_topic_view_form
+msgid "Where the help is shown"
+msgstr "Missä ohje näytetään"
+
+#. module: help_content
+#. odoo-python
+#: code:addons/help_content/models/help_topic.py:0
+#, python-format
+msgid "Write the help text."
+msgstr "Kirjoita ohjeteksti."
+
+#. module: help_content
+#: model_terms:ir.ui.view,arch_db:help_content.help_topic_view_form
+msgid "e.g. Contact"
+msgstr "esim. Kontakti"
+
+#. module: help_content
+#: model_terms:ir.ui.view,arch_db:help_content.help_topic_view_form
+msgid "e.g. How to place an order"
+msgstr "esim. Näin teet tilauksen"

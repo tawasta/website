@@ -1,0 +1,131 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_help_content
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 00:00+0000\n"
+"PO-Revision-Date: 2026-12-23 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: website_help_content
+#: model_terms:ir.ui.view,arch_db:website_help_content.layout
+msgid ""
+"<i class=\"fa fa-info-circle\" aria-hidden=\"true\"/>\n"
+"                        <span>Show help</span>"
+msgstr ""
+"<i class=\"fa fa-info-circle\" aria-hidden=\"true\"/>\n"
+"                        <span>Näytä ohje</span>"
+
+#. module: website_help_content
+#: model_terms:ir.ui.view,arch_db:website_help_content.help_dialog
+msgid "Close"
+msgstr "Sulje"
+
+#. module: website_help_content
+#: model:ir.model.fields,help:website_help_content.field_help_topic__anchor_text
+msgid ""
+"Copy a whole heading or another short text from the page. The button is shown "
+"next to it. When the field is empty or the text is not on the page, the "
+"button is on the left edge of the page."
+msgstr ""
+"Kopioi sivulta kokonainen otsikko tai muu lyhyt teksti. Painike näytetään "
+"sen vieressä. Jos kenttä on tyhjä tai tekstiä ei ole sivulla, painike on "
+"sivun vasemmassa reunassa."
+
+#. module: website_help_content
+#: model_terms:ir.ui.view,arch_db:website_help_content.help_topic_view_form
+msgid ""
+"Copy a whole heading or another short text from the page. The\n"
+"                        button is shown next to it, or on the left edge of the page\n"
+"                        when the field is empty."
+msgstr ""
+"Kopioi sivulta kokonainen otsikko tai muu lyhyt teksti. Painike näytetään "
+"sen vieressä tai sivun vasemmassa reunassa, jos kenttä on tyhjä."
+
+#. module: website_help_content
+#: model_terms:ir.ui.view,arch_db:website_help_content.help_topic_view_form
+msgid "Left edge of the page"
+msgstr "Sivun vasen reuna"
+
+#. module: website_help_content
+#: model:ir.model.fields,field_description:website_help_content.field_help_topic__target
+msgid "Display Location"
+msgstr "Näyttöpaikka"
+
+#. module: website_help_content
+#: model_terms:ir.ui.view,arch_db:website_help_content.help_topic_view_form
+msgid "Every website"
+msgstr "Kaikki verkkosivustot"
+
+#. module: website_help_content
+#. odoo-python
+#: code:addons/website_help_content/models/help_topic.py:0
+#, python-format
+msgid ""
+"Give a page URL that starts with /, for example /shop. The sign * can be "
+"only at the end, for example /shop/*."
+msgstr ""
+"Anna sivun osoite, joka alkaa merkillä /, esimerkiksi /shop. Merkki * voi "
+"olla vain lopussa, esimerkiksi /shop/*."
+
+#. module: website_help_content
+#: model_terms:ir.ui.view,arch_db:website_help_content.help_dialog
+msgid "Help topics"
+msgstr "Ohjeet"
+
+#. module: website_help_content
+#: model:ir.model,name:website_help_content.model_help_topic
+msgid "Help Topic"
+msgstr "Ohje"
+
+#. module: website_help_content
+#: model:ir.model.fields,help:website_help_content.field_help_topic__website_id
+msgid "Leave empty to show the help on every website."
+msgstr "Jätä tyhjäksi, jos ohje näytetään kaikilla verkkosivustoilla."
+
+#. module: website_help_content
+#: model:ir.model.fields,field_description:website_help_content.field_help_topic__anchor_text
+msgid "Next to Text"
+msgstr "Tekstin vieressä"
+
+#. module: website_help_content
+#: model:ir.model.fields,field_description:website_help_content.field_help_topic__url_pattern
+msgid "Page URL"
+msgstr "Sivun osoite"
+
+#. module: website_help_content
+#: model:ir.model.fields,help:website_help_content.field_help_topic__url_pattern
+msgid ""
+"Paste the address of the page. /shop is only that page, /shop/* is every page "
+"under it, and /shop* is both."
+msgstr ""
+"Liitä sivun osoite. /shop on vain kyseinen sivu, /shop/* kaikki sen alla "
+"olevat sivut ja /shop* molemmat."
+
+#. module: website_help_content
+#: model_terms:ir.ui.view,arch_db:website_help_content.help_topic_view_form
+msgid ""
+"Paste the address of the page. /shop is only that page, /shop/*\n"
+"                        is every page under it, and /shop* is both."
+msgstr ""
+"Liitä sivun osoite. /shop on vain kyseinen sivu, /shop/* kaikki sen alla "
+"olevat sivut ja /shop* molemmat."
+
+#. module: website_help_content
+#: model:ir.model.fields,field_description:website_help_content.field_help_topic__website_id
+#: model:ir.model.fields.selection,name:website_help_content.selection__help_topic__target__website
+msgid "Website"
+msgstr "Verkkosivusto"
+
+#. module: website_help_content
+#: model_terms:ir.ui.view,arch_db:website_help_content.help_topic_view_form
+msgid "e.g. /shop/*"
+msgstr "esim. /shop/*"
