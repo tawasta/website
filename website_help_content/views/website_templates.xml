@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="help_dialog" name="Help Dialog">
+        <div
+            t-att-id="dialog_id"
+            class="modal fade"
+            tabindex="-1"
+            role="dialog"
+            aria-modal="true"
+            t-attf-aria-labelledby="#{dialog_id}_title"
+        >
+            <div
+                class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down"
+            >
+                <div class="modal-content">
+                    <div class="modal-header border-bottom-0 px-4 pt-4 pb-2">
+                        <h2 t-attf-id="#{dialog_id}_title" class="modal-title h4">
+                            <t t-if="len(topics) == 1" t-out="topics.name" />
+                            <t t-else="">Help topics</t>
+                        </h2>
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"
+                        />
+                    </div>
+                    <div class="modal-body px-4 py-2">
+                        <section
+                            t-foreach="topics"
+                            t-as="topic"
+                            t-att-class="None if topic_first else 'mt-4'"
+                        >
+                            <h3 t-if="len(topics) > 1" class="h5" t-out="topic.name" />
+                            <div t-out="topic.content" />
+                        </section>
+                    </div>
+                    <div class="modal-footer border-top-0 px-4 pt-2 pb-4">
+                        <button
+                            type="button"
+                            class="btn btn-primary m-0"
+                            data-bs-dismiss="modal"
+                        >Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="layout" inherit_id="website.layout" name="Help Content">
+        <!-- Core starts the scripts of the page only inside this element. -->
+        <xpath expr="//div[@id='wrapwrap']" position="inside">
+            <!-- An error page has a status code: the visitor did not get the page
+                 the help belongs to. The env of the template keeps the language of
+                 the page, when the one of the request can change meanwhile. -->
+            <t
+                t-set="help_topics"
+                t-value="not status_code and env['help.topic']._get_website_topics(request.httprequest.path, main_object)"
+            />
+            <div t-if="help_topics" class="o_help_content o_not_editable d-print-none">
+                <!-- One button for each place of the page. The script moves a button
+                     next to its text and shows the others here, on the left edge
+                     of the window. -->
+                <div
+                    class="o_help_edge d-none position-fixed d-flex flex-column align-items-start gap-2"
+                >
+                    <button
+                        t-foreach="help_topics.grouped('anchor_text').items()"
+                        t-as="place"
+                        type="button"
+                        class="o_help_button btn position-relative align-middle w-auto mw-100 text-truncate d-print-none"
+                        t-att-data-anchor-text="place[0] or None"
+                        data-bs-toggle="modal"
+                        t-attf-data-bs-target="#o_help_dialog_#{place_index}"
+                        aria-haspopup="dialog"
+                    >
+                        <i class="fa fa-info-circle" aria-hidden="true" />
+                        <span>Show help</span>
+                        <span
+                            class="o_help_button_name visually-hidden"
+                            t-out="', '.join(place[1].mapped('name'))"
+                        />
+                    </button>
+                </div>
+                <t
+                    t-foreach="help_topics.grouped('anchor_text').values()"
+                    t-as="topics"
+                    t-call="website_help_content.help_dialog"
+                >
+                    <t t-set="dialog_id" t-valuef="o_help_dialog_#{topics_index}" />
+                </t>
+            </div>
+        </xpath>
+    </template>
+</odoo>
