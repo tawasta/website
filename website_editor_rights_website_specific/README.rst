@@ -13,6 +13,12 @@ Website: Website Specific Editor Access Rights
   * Top left Editor
   * Top right Edit or Translate
 
+* The editor is not opened without access rights in any other way either, such as
+  with a direct link to the editor or through the preview of another website
+* New pages cannot be created on the website from the New button without access
+  rights
+* Only system administrators can see and change the required group
+
 Configuration
 =============
 * Create new user groups per website
@@ -28,7 +34,10 @@ Usage
 
 Known issues / Roadmap
 ======================
-\-
+* The module prevents opening the editor and creating pages from the New button.
+  Duplicating a page and saving content are not restricted on the server, so a user
+  with the website editor access right can still change content for example in the
+  HTML / CSS editor
 
 Credits
 =======
@@ -37,6 +46,7 @@ Contributors
 ------------
 
 * Timo Talvitie <timo.talvitie@futural.fi>
+* Valtteri Lattu <valtteri.lattu@futural.fi>
 
 Maintainer
 ----------
