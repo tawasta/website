@@ -7,7 +7,11 @@
         <field name="inherit_id" ref="website.view_website_form" />
         <field name="arch" type="xml">
             <notebook position="inside">
-                <page string="Editing Rights" name="page_editing_rights">
+                <page
+                    string="Editing Rights"
+                    name="page_editing_rights"
+                    groups="base.group_system"
+                >
                     <group>
                         <field
                             name="allowed_editor_group_id"

@@ -1,5 +1,9 @@
 /** @odoo-module **/
 
+import {
+    checkWebsiteEditorAccess,
+    getPreviewedWebsiteId,
+} from "@website_editor_rights_website_specific/js/website_editor_access.esm";
 import {patch} from "@web/core/utils/patch";
 import {registry} from "@web/core/registry";
 
@@ -16,15 +20,7 @@ patch(TranslateWebsiteSystray.prototype, {
      */
 
     async startTranslate() {
-        console.log("START TRANSLATE REACHED");
-        const websiteId = this.env.services.website.currentWebsite.id;
-
-        await this.env.services.orm.call(
-            "website",
-            "check_website_specific_editor_access",
-            [[websiteId]],
-            {}
-        );
+        await checkWebsiteEditorAccess(this.env, getPreviewedWebsiteId(this.env));
 
         // If no accessDenied error raised in backend,
         // proceed with core logic to launch the translation editor

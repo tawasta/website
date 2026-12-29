@@ -21,7 +21,7 @@
 {
     "name": "Website: Website Specific Editor Access Rights",
     "summary": "In multiwebsite environment, specify for each website who can edit it",
-    "version": "17.0.1.0.0",
+    "version": "17.0.1.0.1",
     "category": "Website",
     "website": "https://github.com/tawasta/website",
     "author": "Futural",
@@ -32,6 +32,9 @@
     "data": ["views/website_views.xml"],
     "assets": {
         "website.assets_editor": [
+            "website_editor_rights_website_specific/static/src/js/website_editor_access.esm.js",
+            "website_editor_rights_website_specific/static/src/js/website_editor.esm.js",
+            "website_editor_rights_website_specific/static/src/js/add_page_dialog.esm.js",
             "website_editor_rights_website_specific/static/src/js/systray_translate_website.esm.js",
             "website_editor_rights_website_specific/static/src/js/systray_edit_website.esm.js",
         ]

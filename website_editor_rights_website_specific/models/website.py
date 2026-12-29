@@ -15,28 +15,19 @@ class Website(models.Model):
         help="If set, to edit this website the user needs to be also in this group, "
         "in addition to the standard Website Editor or Website Restricted "
         "Editor group.",
+        # Website designers can write on websites: without this they could lift
+        # the restriction from themselves.
+        groups="base.group_system",
     )
-
-    def get_client_action(self, url, mode_edit=False, website_id=False):
-        # Removes the editor bar when clicking the "Go to website" buttons in backend
-
-        res = super().get_client_action(
-            url=url, mode_edit=mode_edit, website_id=website_id
-        )
-
-        if website_id:
-            website_sudo = self.env["website"].sudo().search([("id", "=", website_id)])
-
-            if website_sudo.allowed_editor_group_id:
-                if website_sudo.allowed_editor_group_id not in self.env.user.groups_id:
-                    return {"type": "ir.actions.act_url", "url": url}
-
-        return res
 
     def check_website_specific_editor_access(self):
         # Access rights check function called from JS when editor is launched.
-        if self.allowed_editor_group_id:
-            if self.allowed_editor_group_id not in self.env.user.groups_id:
-                raise AccessDenied(
-                    _("You do not have permissions edit website %s.") % self.name
-                )
+        # Without an existing website, for example when a page is created with "All
+        # Websites" selected, core uses the current website.
+        website = self.exists() or self.get_current_website()
+        # Sudo, as only the system administrators can read the required group.
+        allowed_group = website.sudo().allowed_editor_group_id
+        if allowed_group and allowed_group not in self.env.user.groups_id:
+            raise AccessDenied(
+                _("You do not have permissions edit website %s.") % website.name
+            )
