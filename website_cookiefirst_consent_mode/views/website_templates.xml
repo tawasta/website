@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="layout" inherit_id="website_cookiefirst.layout">
+        <!-- The consent defaults and the banner must run before any Google script -->
+        <xpath expr="//head/meta[@charset]" position="after">
+            <script
+                t-if="website and website.cookiefirst_identifier"
+                id="cookiefirst_consent_default"
+            >
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('consent', 'default', {
+                    'ad_storage': 'denied',
+                    'ad_user_data': 'denied',
+                    'ad_personalization': 'denied',
+                    'analytics_storage': 'denied',
+                    'wait_for_update': 2000,
+                });
+            </script>
+            <xpath
+                expr="//t[script[contains(@src, 'consent.cookiefirst.com') or contains(@t-attf-src, 'consent.cookiefirst.com')]]"
+                position="move"
+            />
+        </xpath>
+
+        <!-- The core script grants all consents when the Odoo cookies bar is off.
+             With Cookiefirst only the banner may update the consent. -->
+        <xpath expr="//script[@id='tracking_code_config']" position="attributes">
+            <attribute name="t-if">not website.cookiefirst_identifier</attribute>
+        </xpath>
+        <xpath expr="//script[@id='tracking_code_config']" position="after">
+            <script
+                t-if="website.cookiefirst_identifier"
+                id="cookiefirst_tracking_code_config"
+            >
+                gtag('js', new Date());
+                gtag('config', '<t t-esc="website.google_analytics_key" />');
+            </script>
+        </xpath>
+    </template>
+</odoo>
